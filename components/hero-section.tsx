@@ -1,0 +1,149 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+
+export default function HeroSection() {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const subtitleRef = useRef<HTMLParagraphElement>(null)
+  const buttonsRef = useRef<HTMLDivElement>(null)
+  const bgRef = useRef<HTMLDivElement>(null)
+  const orbitRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const tl = gsap.timeline({ delay: 0.5 })
+
+    // Animated background gradient shift
+    tl.to(bgRef.current, {
+      opacity: 1,
+      duration: 1.2,
+      ease: 'power2.out'
+    }, 0)
+
+    // Staggered text animations with split effect
+    tl.to(titleRef.current, {
+      opacity: 1,
+      y: 0,
+      duration: 0.9,
+      ease: 'power3.out'
+    }, 0.2)
+
+    tl.to(subtitleRef.current, {
+      opacity: 1,
+      y: 0,
+      duration: 0.9,
+      ease: 'power3.out'
+    }, 0.4)
+
+    tl.to(buttonsRef.current, {
+      opacity: 1,
+      y: 0,
+      duration: 0.9,
+      ease: 'power3.out'
+    }, 0.6)
+
+    // Parallax orbit animation
+    gsap.to(orbitRef.current, {
+      rotation: 360,
+      duration: 20,
+      repeat: -1,
+      ease: 'none'
+    })
+
+    // Button hover effects with morphing
+    const buttons = buttonsRef.current?.querySelectorAll('button')
+    buttons?.forEach((button) => {
+      button.addEventListener('mouseenter', () => {
+        gsap.to(button, {
+          scale: 1.08,
+          duration: 0.3,
+          ease: 'back.out',
+          overwrite: 'auto'
+        })
+      })
+
+      button.addEventListener('mouseleave', () => {
+        gsap.to(button, {
+          scale: 1,
+          duration: 0.3,
+          ease: 'back.out',
+          overwrite: 'auto'
+        })
+      })
+    })
+  }, [])
+
+  return (
+    <section 
+      ref={containerRef}
+      className="relative min-h-screen w-full overflow-hidden flex items-center justify-center pt-20"
+    >
+      {/* Animated background */}
+      <div
+        ref={bgRef}
+        className="absolute inset-0 opacity-0"
+        style={{
+          background: 'linear-gradient(135deg, #050505 0%, #1a0a3e 20%, #0a1a3e 40%, #0a2a4e 60%, #050505 100%)',
+          backgroundSize: '400% 400%',
+          animation: 'gradientShift 12s ease infinite'
+        }}
+      />
+
+      {/* Animated orbiting elements */}
+      <div
+        ref={orbitRef}
+        className="absolute inset-0 opacity-30"
+      >
+        <div className="absolute top-10 right-20 w-64 h-64 rounded-full blur-3xl bg-gradient-to-r from-primary/30 to-transparent" />
+        <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full blur-3xl bg-gradient-to-r from-accent/20 to-secondary/20" />
+      </div>
+
+      {/* Content container */}
+      <div className="relative z-10 text-center px-4 md:px-8 max-w-5xl mx-auto">
+        <h1
+          ref={titleRef}
+          className="text-6xl md:text-8xl font-bold mb-6 opacity-0 translate-y-8 leading-tight"
+        >
+          <span className="gradient-text block">Transform Your Vision</span>
+          <span className="text-foreground">Into Reality</span>
+        </h1>
+
+        <p
+          ref={subtitleRef}
+          className="text-lg md:text-2xl text-muted-foreground mb-12 opacity-0 translate-y-8 leading-relaxed max-w-3xl mx-auto"
+        >
+          Experience cutting-edge design, advanced animations, and premium digital craftsmanship that elevates your brand
+        </p>
+
+        <div
+          ref={buttonsRef}
+          className="flex flex-col sm:flex-row gap-6 justify-center items-center opacity-0 translate-y-8"
+        >
+          <button className="px-8 py-4 rounded-full bg-gradient-to-r from-primary to-accent text-foreground font-bold hover-lift hover-glow transition-all duration-300 shadow-lg text-base md:text-lg">
+            Watch Our Story
+          </button>
+          <button className="px-8 py-4 rounded-full border-2 border-accent text-accent font-bold hover-lift hover:bg-accent/10 transition-all duration-300 text-base md:text-lg">
+            Explore Portfolio
+          </button>
+        </div>
+      </div>
+
+      {/* Animated scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+        <div className="animate-bounce">
+          <div className="w-8 h-12 border-2 border-primary rounded-full flex items-start justify-center p-2">
+            <div className="w-1 h-2 bg-primary rounded-full animate-pulse" />
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes gradientShift {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+      `}</style>
+    </section>
+  )
+}
