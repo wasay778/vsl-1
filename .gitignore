@@ -36,12 +36,6 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Next.js logs
-.next/dev/logs/
-.next/dev/logs/**
-*.next-development.log
-next-development.log
-
 # Local env files
 .env
 .env*.local
