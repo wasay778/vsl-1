@@ -10,9 +10,14 @@ node_modules/
 .nyc_output
 
 # Next.js
+.next/
 /.next/
 /out/
 next-env.d.ts
+.next/dev/logs/
+.next/dev/logs/**
+*.next-development.log
+next-development.log
 
 # Production
 /build
