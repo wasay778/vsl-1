@@ -79,7 +79,7 @@ export default function CtaSection() {
   return (
     <section
       ref={containerRef}
-      className="relative py-24 md:py-40 px-4 md:px-8 overflow-hidden"
+      className="relative py-20 md:py-32 px-4 md:px-8 overflow-hidden"
     >
       {/* Animated gradient background with depth */}
       <div className="absolute inset-0">
@@ -91,26 +91,26 @@ export default function CtaSection() {
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <h2
           ref={headingRef}
-          className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
+          className="text-3xl md:text-5xl font-bold mb-4 leading-tight"
         >
-          <span className="gradient-text block mb-2">Ready to Create</span>
+          <span className="gradient-text block mb-1">Ready to Create</span>
           <span className="text-foreground">Something Extraordinary?</span>
         </h2>
 
         <p 
           ref={subtitleRef}
-          className="text-lg md:text-xl text-muted-foreground mb-12 leading-relaxed max-w-2xl mx-auto"
+          className="text-base md:text-lg text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto"
         >
           Let's collaborate on your next project and bring your vision to life with cutting-edge design and advanced digital craftsmanship.
         </p>
 
         <div
           ref={buttonsRef}
-          className="flex flex-col sm:flex-row gap-6 justify-center items-center"
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center flex-wrap"
         >
           <button
             ref={button1Ref}
-            className="px-10 py-5 rounded-full bg-gradient-to-r from-primary via-accent to-secondary text-foreground font-bold hover-lift transition-all duration-300 shadow-lg text-base md:text-lg relative overflow-hidden group"
+            className="px-6 py-3 rounded-full bg-gradient-to-r from-primary via-accent to-secondary text-foreground font-bold hover-lift transition-all duration-300 shadow-lg text-sm md:text-base relative overflow-hidden group whitespace-nowrap"
           >
             <span className="relative z-10">Start Your Project</span>
             <div className="absolute inset-0 bg-gradient-to-r from-secondary via-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -118,7 +118,7 @@ export default function CtaSection() {
           
           <button
             ref={button2Ref}
-            className="px-10 py-5 rounded-full font-bold hover-lift transition-all duration-300 text-base md:text-lg relative"
+            className="px-6 py-3 rounded-full font-bold hover-lift transition-all duration-300 text-sm md:text-base relative whitespace-nowrap"
             style={{
               border: '2px solid transparent',
               background: 'linear-gradient(white, white), linear-gradient(135deg, #00c8ff, #dc64b4, #8b64ff)',

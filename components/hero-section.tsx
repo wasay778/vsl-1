@@ -77,7 +77,7 @@ export default function HeroSection() {
   return (
     <section 
       ref={containerRef}
-      className="relative min-h-screen w-full overflow-hidden flex items-center justify-center pt-20"
+      className="relative min-h-screen w-full overflow-hidden flex items-center justify-center pt-16 md:pt-20"
     >
       {/* Animated background */}
       <div
@@ -100,10 +100,10 @@ export default function HeroSection() {
       </div>
 
       {/* Content container */}
-      <div className="relative z-10 text-center px-4 md:px-8 max-w-5xl mx-auto">
+      <div className="relative z-10 text-center px-4 md:px-6 max-w-4xl mx-auto">
         <h1
           ref={titleRef}
-          className="text-6xl md:text-8xl font-bold mb-6 opacity-0 translate-y-8 leading-tight"
+          className="text-4xl md:text-6xl font-bold mb-4 opacity-0 translate-y-8 leading-tight"
         >
           <span className="gradient-text block">Transform Your Vision</span>
           <span className="text-foreground">Into Reality</span>
@@ -111,19 +111,19 @@ export default function HeroSection() {
 
         <p
           ref={subtitleRef}
-          className="text-lg md:text-2xl text-muted-foreground mb-12 opacity-0 translate-y-8 leading-relaxed max-w-3xl mx-auto"
+          className="text-base md:text-lg text-muted-foreground mb-8 opacity-0 translate-y-8 leading-relaxed max-w-2xl mx-auto"
         >
           Experience cutting-edge design, advanced animations, and premium digital craftsmanship that elevates your brand
         </p>
 
         <div
           ref={buttonsRef}
-          className="flex flex-col sm:flex-row gap-6 justify-center items-center opacity-0 translate-y-8"
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center opacity-0 translate-y-8"
         >
-          <button className="px-8 py-4 rounded-full bg-gradient-to-r from-primary to-accent text-foreground font-bold hover-lift hover-glow transition-all duration-300 shadow-lg text-base md:text-lg">
+          <button className="px-6 py-3 rounded-full bg-gradient-to-r from-primary to-accent text-foreground font-bold hover-lift hover-glow transition-all duration-300 shadow-lg text-sm md:text-base">
             Watch Our Story
           </button>
-          <button className="px-8 py-4 rounded-full border-2 border-accent text-accent font-bold hover-lift hover:bg-accent/10 transition-all duration-300 text-base md:text-lg">
+          <button className="px-6 py-3 rounded-full border-2 border-accent text-accent font-bold hover-lift hover:bg-accent/10 transition-all duration-300 text-sm md:text-base">
             Explore Portfolio
           </button>
         </div>
