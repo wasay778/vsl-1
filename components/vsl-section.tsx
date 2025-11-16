@@ -42,6 +42,7 @@ export default function VslSection() {
 
   return (
     <section
+      id="vsl-section"
       ref={containerRef}
       className="relative py-20 md:py-32 px-4 md:px-8 bg-gradient-to-b from-background to-card"
     >
@@ -80,10 +81,11 @@ export default function VslSection() {
         {/* Video description */}
         <div className="mt-8 text-center">
           <p className="text-muted-foreground text-lg leading-relaxed">
-            Watch how we transform ideas into reality through innovative design and meticulous execution
+            Watch how we transform ideas into reality through innovative design
+            and meticulous execution
           </p>
         </div>
       </div>
     </section>
-  )
+  );
 }

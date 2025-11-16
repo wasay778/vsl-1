@@ -10,6 +10,7 @@ export default function HeroSection() {
   const buttonsRef = useRef<HTMLDivElement>(null)
   const bgRef = useRef<HTMLDivElement>(null)
   const orbitRef = useRef<HTMLDivElement>(null)
+  const scrollIndicatorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 0.5 })
@@ -72,6 +73,48 @@ export default function HeroSection() {
         })
       })
     })
+
+    // Smooth scroll to next section on scroll indicator click
+    const scrollIndicator = scrollIndicatorRef.current
+    const handleScrollClick = () => {
+      const nextSection = document.getElementById('vsl-section')
+      if (nextSection) {
+        // Calculate target position
+        const targetY = nextSection.offsetTop
+        const startY = window.scrollY
+        const distance = targetY - startY
+        const duration = 1200 // 1.2 seconds in milliseconds
+        let startTime: number | null = null
+
+        // Easing function for smooth animation (ease-in-out)
+        const easeInOutCubic = (t: number): number => {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+        }
+
+        const animateScroll = (currentTime: number) => {
+          if (startTime === null) startTime = currentTime
+          const timeElapsed = currentTime - startTime
+          const progress = Math.min(timeElapsed / duration, 1)
+          
+          const easedProgress = easeInOutCubic(progress)
+          const currentY = startY + distance * easedProgress
+          
+          window.scrollTo(0, currentY)
+          
+          if (progress < 1) {
+            requestAnimationFrame(animateScroll)
+          }
+        }
+
+        requestAnimationFrame(animateScroll)
+      }
+    }
+
+    scrollIndicator?.addEventListener('click', handleScrollClick)
+
+    return () => {
+      scrollIndicator?.removeEventListener('click', handleScrollClick)
+    }
   }, [])
 
   return (
@@ -130,10 +173,13 @@ export default function HeroSection() {
       </div>
 
       {/* Animated scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+      <div 
+        ref={scrollIndicatorRef}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 cursor-pointer group"
+      >
         <div className="animate-bounce">
-          <div className="w-8 h-12 border-2 border-primary rounded-full flex items-start justify-center p-2">
-            <div className="w-1 h-2 bg-primary rounded-full animate-pulse" />
+          <div className="w-8 h-12 border-2 border-primary rounded-full flex items-start justify-center p-2 group-hover:border-accent transition-colors duration-300">
+            <div className="w-1 h-2 bg-primary rounded-full animate-pulse group-hover:bg-accent transition-colors duration-300" />
           </div>
         </div>
       </div>

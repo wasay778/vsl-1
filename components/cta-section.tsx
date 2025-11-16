@@ -97,11 +97,12 @@ export default function CtaSection() {
           <span className="text-foreground">Something Extraordinary?</span>
         </h2>
 
-        <p 
+        <p
           ref={subtitleRef}
           className="text-base md:text-lg text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto"
         >
-          Let's collaborate on your next project and bring your vision to life with cutting-edge design and advanced digital craftsmanship.
+          Let's collaborate on your next project and bring your vision to life
+          with cutting-edge design and advanced digital craftsmanship.
         </p>
 
         <div
@@ -115,23 +116,22 @@ export default function CtaSection() {
             <span className="relative z-10">Start Your Project</span>
             <div className="absolute inset-0 bg-gradient-to-r from-secondary via-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           </button>
-          
-          <button
-            ref={button2Ref}
-            className="px-6 py-3 rounded-full font-bold hover-lift transition-all duration-300 text-sm md:text-base relative whitespace-nowrap"
-            style={{
-              border: '2px solid transparent',
-              background: 'linear-gradient(white, white), linear-gradient(135deg, #00c8ff, #dc64b4, #8b64ff)',
-              backgroundOrigin: 'border-box',
-              backgroundClip: 'padding-box, border-box',
-              color: 'white',
-              backdropFilter: 'blur(10px)',
-            }}
-          >
-            Schedule a Call
-          </button>
+
+          <div className="relative inline-block rounded-full p-[2px] bg-gradient-to-r from-primary via-accent to-secondary">
+            <button
+              ref={button2Ref}
+              className="px-6 py-3 rounded-full font-bold hover-lift transition-all duration-300 text-sm md:text-base relative whitespace-nowrap w-full h-full"
+              style={{
+                background: "var(--card)",
+                color: "var(--foreground)",
+                backdropFilter: "blur(10px)",
+              }}
+            >
+              Schedule a Call
+            </button>
+          </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

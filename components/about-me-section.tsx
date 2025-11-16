@@ -88,39 +88,45 @@ export default function AboutMeSection() {
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto">
-        <h2 
+        <h2
           ref={titleRef}
           className="text-3xl md:text-5xl font-bold text-center mb-12 md:mb-16"
         >
           <span className="gradient-text">About Me</span>
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 md:items-stretch">
           <div
             ref={imageRef}
-            className="glass-effect-strong rounded-2xl overflow-hidden h-72 md:h-96 glow-effect-purple relative"
+            className="glass-effect-strong rounded-2xl overflow-hidden h-72 md:h-full glow-effect-purple relative"
           >
             <Image
-              src="/professional-tech-entrepreneur-portrait-modern.jpg"
-              alt="Professional Profile"
+                          src="https://api.dicebear.com/7.x/avataaars/svg?seed=anime&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf"
+              alt="Anime Character"
               fill
               className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
-            
+
             {/* Animated border ring */}
             <div className="absolute inset-0 border-2 border-transparent bg-gradient-to-r from-primary via-accent to-secondary bg-clip-border rounded-2xl opacity-50" />
           </div>
 
-          <div ref={textRef} className="space-y-6">
+          <div ref={textRef} className="space-y-6 flex flex-col justify-center">
             <div className="space-y-3">
               <h3 className="text-2xl md:text-3xl font-bold mb-3 text-foreground leading-tight">
                 Creative Professional with 10+ Years Experience
               </h3>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                I'm a multidisciplinary designer and developer passionate about creating exceptional digital experiences. My expertise spans UI/UX design, web development, mobile apps, and strategic branding.
+                I'm a multidisciplinary designer and developer passionate about
+                creating exceptional digital experiences. My expertise spans
+                UI/UX design, web development, mobile apps, and strategic
+                branding.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                Every project is guided by a commitment to excellence, innovation, and delivering measurable results that exceed client expectations.
+                Every project is guided by a commitment to excellence,
+                innovation, and delivering measurable results that exceed client
+                expectations.
               </p>
             </div>
 
@@ -129,7 +135,9 @@ export default function AboutMeSection() {
               {skills.map((skill, index) => (
                 <div key={skill.name} className="space-y-1">
                   <div className="flex justify-between items-center">
-                    <span className="font-semibold text-foreground text-xs md:text-sm">{skill.name}</span>
+                    <span className="font-semibold text-foreground text-xs md:text-sm">
+                      {skill.name}
+                    </span>
                     <span className="text-xs font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                       {skill.percentage}%
                     </span>
@@ -137,7 +145,7 @@ export default function AboutMeSection() {
                   <div className="h-2 bg-muted rounded-full overflow-hidden glass-effect">
                     <div
                       ref={(el) => {
-                        if (el) skillBarsRef.current[index] = el
+                        if (el) skillBarsRef.current[index] = el;
                       }}
                       className={`h-full rounded-full bg-gradient-to-r ${skill.color} shadow-lg`}
                       style={{
@@ -153,5 +161,5 @@ export default function AboutMeSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

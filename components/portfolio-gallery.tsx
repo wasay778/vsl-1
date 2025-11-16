@@ -149,7 +149,8 @@ export default function PortfolioGallery() {
             <span className="gradient-text">Featured Work</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            Showcase of innovative projects demonstrating cutting-edge design and technical excellence
+            Showcase of innovative projects demonstrating cutting-edge design
+            and technical excellence
           </p>
         </div>
 
@@ -158,30 +159,35 @@ export default function PortfolioGallery() {
             <div
               key={project.id}
               ref={(el) => {
-                if (el) cardsRef.current[index] = el
+                if (el) cardsRef.current[index] = el;
               }}
               className="group card-3d rounded-2xl overflow-hidden cursor-pointer transition-all duration-300"
-              style={{ perspective: '1000px' }}
+              style={{ perspective: "1000px" }}
             >
               {/* Image container with overlay */}
               <div className="relative h-72 overflow-hidden bg-card">
                 <Image
-                  src={project.image || "/placeholder.svg?height=288&width=400&query=portfolio+project"}
+                  src={
+                    project.image ||
+                    "/placeholder.svg?height=288&width=400&query=portfolio+project"
+                  }
                   alt={project.title}
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
-                
+
                 {/* Enhanced gradient overlay */}
-                <div className={`absolute inset-0 bg-gradient-to-t ${project.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                
+                <div
+                  className={`absolute inset-0 bg-gradient-to-t ${project.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                />
+
                 {/* Color accent bar */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
 
               {/* Content */}
-              <div className="p-6 bg-gradient-to-b from-card to-card/50 backdrop-blur-sm">
+              <div className="p-6 bg-gradient-to-b from-card/95 via-card/80 to-card/60 backdrop-blur-sm border-t border-white/5">
                 <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3 group-hover:text-primary transition-colors">
                   {project.category}
                 </p>
@@ -197,5 +203,5 @@ export default function PortfolioGallery() {
         </div>
       </div>
     </section>
-  )
+  );
 }
